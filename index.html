@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Malvina</title>
+<meta name="description" id="metaDesc" content="La Malvina, xef de creps bretones a domicili: galettes de fajol i creps preparades a casa teva per a l’aperitiu, l’àpat i les postres. Demana pressupost.">
+<meta property="og:title" content="La Malvina">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 84'%3E%3Cpath fill='%23141210' d='M20 16C17 11 18 6 20 1c2 5 3 10 0 15zM20 16c-5-3-10-3-16 0 6 3 11 3 16 0zM20 16c5-3 10-3 16 0-6 3-11 3-16 0zM20 20c1.5 20 6 38 17 58-6-3-11-2-17 5-6-7-11-8-17-5 11-20 15.5-38 17-58z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400;1,500;1,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion : chaleureux, gourmand, breton, comme une carte de crêperie
+   IDEA   le flyer imprimé de La Malvina : carton pêche, lettres noires, hermines, bande damier en marge
+   PICTURE les remparts de Saint-Malo dessinés à l'encre, puis les trois assiettes détourées en grand
+   COLOUR fond pêche #F6D8C0, encre #141210, hermines taupe #8C7F77, bande noire en appui, jaune d'œuf en accent
+   TYPE   Roboto (celle du flyer) : 500 pour le nom, italique pour les descriptions, 900 pour les titres de section
+   LAYOUT nom centré + remparts pleine largeur ; formules en zigzag ; téléphone : tout empilé, image avant texte */
+:root{color-scheme:light;--bg:#F6D8C0;--bg2:#F1CBAE;--card:#FCEDE2;--ink:#141210;--soft:#4A3E36;--taupe:#8C7F77;--yolk:#E8921C;--night:#171310;--sw:clamp(12px,2.4vw,30px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;padding-left:var(--sw)}
+img{max-width:100%;height:auto;display:block}
+[hidden]{display:none!important}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.erm{fill:var(--taupe);width:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:4px;background:var(--ink);color:var(--bg);font:700 17px/1 Roboto,sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+:focus-visible{outline:3px solid var(--yolk);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="erm" viewBox="0 0 40 84"><path d="M20 16C17 11 18 6 20 1c2 5 3 10 0 15zM20 16c-5-3-10-3-16 0 6 3 11 3 16 0zM20 16c5-3 10-3 16 0-6 3-11 3-16 0zM20 20c1.5 20 6 38 17 58-6-3-11-2-17 5-6-7-11-8-17-5 11-20 15.5-38 17-58z"/></symbol>
+</svg>
+
+<style>
+.strip{position:fixed;left:0;top:0;bottom:0;width:var(--sw);z-index:30;border-right:clamp(3px,.5vw,6px) solid #5E5650;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .18 0 0 0 0 .16 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"),repeating-linear-gradient(180deg,#F4EFE8 0 46px,#1B1816 46px 76px)}
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #14121014}
+.nav .wrap{display:flex;align-items:center;gap:12px 22px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:21px;letter-spacing:-.01em;margin-right:auto}
+.logo .erm{height:30px;fill:var(--ink)}
+.links{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+.links a{text-decoration:none;font-weight:500;padding:12px 0;white-space:nowrap}
+.links a:hover{text-decoration:underline;text-underline-offset:5px}
+.langs{display:flex;border:1.5px solid var(--ink);border-radius:999px;padding:2px}
+.langs button{font:700 14px/1 Roboto,sans-serif;color:var(--ink);background:none;border:0;border-radius:999px;min-width:40px;min-height:40px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:16px}
+@media(max-width:1020px){.links{display:none}}
+@media(max-width:560px){.nav .btn{display:none}}
+</style>
+<div class="strip" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg class="erm" viewBox="0 0 40 84" aria-hidden="true"><use href="#erm"/></svg>La Malvina</a>
+    <ul class="links">
+      <li><a href="#formules" data-i="nav1">Les fórmules</a></li>
+      <li><a href="#deroule" data-i="nav2">Com funciona</a></li>
+    </ul>
+    <div class="langs" role="group" aria-label="Idioma · Langue · Language">
+      <button type="button" data-lang="ca" lang="ca" title="Català" aria-pressed="true">CA</button>
+      <button type="button" data-lang="es" lang="es" title="Castellano" aria-pressed="false">ES</button>
+      <button type="button" data-lang="fr" lang="fr" title="Français" aria-pressed="false">FR</button>
+      <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn" href="#contact" data-i="cta">Demana pressupost</a>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;padding-top:clamp(28px,3.6vw,52px);padding-bottom:0;text-align:center}
+.hero .erm.tl{position:absolute;left:max(2vw,10px);top:clamp(18px,3vw,36px);height:clamp(56px,8vw,110px)}
+.hero h1{font-weight:500;font-size:clamp(60px,9.4vw,124px);letter-spacing:-.03em;line-height:.95}
+.hero .sub{font-style:italic;font-weight:500;font-size:clamp(26px,3.8vw,48px);letter-spacing:-.02em;line-height:1.12;text-wrap:balance;margin-top:clamp(6px,1vw,12px)}
+.intro{max-width:780px;margin:clamp(20px,2.6vw,32px) auto 0}
+.lead{font-weight:700;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.01em;margin-bottom:10px}
+.intro p+p{font-size:clamp(17px,1.5vw,20px);color:var(--soft)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.sky{position:relative;max-width:1180px;margin:clamp(12px,2vw,24px) auto 0}
+.sky img{width:100%}
+.sky .erm.bl{position:absolute;left:0;bottom:6%;height:clamp(44px,6vw,90px)}
+.shore{height:clamp(14px,2vw,26px);background:var(--bg2);margin-top:-2px}
+@media(max-width:700px){.hero .erm.tl{display:none}}
+</style>
+<section class="hero band" id="top">
+  <svg class="erm tl" viewBox="0 0 40 84" aria-hidden="true"><use href="#erm"/></svg>
+  <div class="wrap">
+    <h1>La Malvina</h1>
+    <p class="sub" data-i="sub">Xef de creps bretones a domicili</p>
+    <div class="intro">
+      <p class="lead" data-i="lead">La Bretanya ve a casa teva!</p>
+      <p data-i="intro">Et ve de gust un moment de bon menjar, autèntic i sense complicacions? Vinc directament a casa teva amb les meves planxes professionals de creps per fer les delícies dels teus convidats.</p>
+      <div class="ctas"><a class="btn" href="#contact" data-i="cta">Demana pressupost</a><a class="btn ghost" href="#formules" data-i="cta2">Descobreix les fórmules</a></div>
+    </div>
+  </div>
+  <div class="sky">
+    <img src="img/saint-malo.webp" width="1509" height="572" data-i-alt="altSky" alt="Dibuix a tinta de les muralles i la catedral de Saint-Malo">
+    <svg class="erm bl" viewBox="0 0 40 84" aria-hidden="true"><use href="#erm"/></svg>
+  </div>
+</section>
+<div class="shore" aria-hidden="true"></div>
+
+<style>
+.formules{background:var(--bg2)}
+.formules h2{font-weight:900;font-size:clamp(34px,4.4vw,52px);max-width:16ch}
+.formules .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,56px)}
+.formules .hd p{max-width:34ch;color:var(--soft);font-size:18px}
+.row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(20px,4vw,72px);padding-block:clamp(16px,2.5vw,36px)}
+.row+.row{border-top:1px solid #14121022}
+.row.flip{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.row.flip .pic{order:-1}
+.kind{font-weight:500;font-size:15px;color:var(--soft);margin-bottom:10px}
+.row h3{font-weight:900;font-size:clamp(34px,4vw,50px);margin-bottom:14px}
+.desc{font-style:italic;font-weight:500;font-size:clamp(20px,2vw,25px);line-height:1.35;max-width:30ch}
+.pic{position:relative}
+.pic img{filter:drop-shadow(0 16px 14px rgba(70,35,15,.22));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pic:hover img{transform:rotate(-3deg) scale(1.02)}
+.stamp{position:absolute;right:2%;top:-4%;width:clamp(108px,13vw,148px);aspect-ratio:1;border-radius:50%;background:var(--yolk);color:var(--ink);display:grid;place-items:center;text-align:center;font-weight:900;font-size:clamp(13px,1.3vw,16px);line-height:1.1;padding:14px;transform:rotate(10deg);box-shadow:inset 0 0 0 3px var(--yolk),inset 0 0 0 5px var(--ink)}
+.gf{margin-top:18px;font-size:17px;color:var(--soft);max-width:36ch}
+@media(max-width:700px){.row,.row.flip{grid-template-columns:minmax(0,1fr)}.row .pic{order:-1}.desc{max-width:none}}
+</style>
+<section class="formules band" id="formules">
+  <div class="wrap">
+    <div class="hd">
+      <h2 data-i="fH">Fórmules a la carta, al teu gust:</h2>
+      <p data-i="fP">De l’aperitiu a les postres: tria un moment o compon l’àpat complet.</p>
+    </div>
+
+    <article class="row">
+      <div>
+        <p class="kind" data-i="k1">Per començar</p>
+        <h3 data-i="h1">L’aperitiu</h3>
+        <p class="desc" data-i="d1">Rotllets de galette amb kir bretó.</p>
+      </div>
+      <div class="pic"><img src="img/roules.webp" width="1215" height="616" data-i-alt="alt1" alt="Rotllets de galette de fajol amb escuradents de bambú, en un plat de gres" loading="lazy"></div>
+    </article>
+
+    <article class="row flip">
+      <div class="pic"><img src="img/galette.webp" width="896" height="582" data-i-alt="alt2" alt="Galette de fajol completa amb pernil, formatge i ou ferrat, en un plat blau" loading="lazy"></div>
+      <div>
+        <p class="kind" data-i="k2">El plat</p>
+        <h3 data-i="h2">L’àpat</h3>
+        <p class="desc" data-i="d2">Galette de fajol amb farcits deliciosos al teu gust.</p>
+      </div>
+    </article>
+
+    <article class="row">
+      <div>
+        <p class="kind" data-i="k3">Per acabar</p>
+        <h3 data-i="h3">Les postres</h3>
+        <p class="desc" data-i="d3">Crep dolça amb farcit tradicional: mantega i sucre, xocolata, nata muntada, flamejada…</p>
+        <p class="gf" data-i="gf">Si ho demanes, també puc fer creps sense gluten.</p>
+      </div>
+      <div class="pic">
+        <img src="img/crepe.webp" width="885" height="544" data-i-alt="alt3" alt="Crep de blat plegada en triangle, empolvorada de sucre, en un plat blau" loading="lazy">
+        <div class="stamp" aria-hidden="true" data-i="stamp">Sense gluten a petició</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.deroule{background:var(--night);color:var(--bg)}
+.deroule h2{font-weight:900;font-size:clamp(34px,4.4vw,52px);margin-bottom:clamp(28px,4vw,52px)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding-top:22px;border-top:1px solid #F6D8C044}
+.steps .erm{height:46px;fill:var(--bg);opacity:.9;margin-top:2px}
+.steps h3{font-size:22px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+.steps p{color:#F6D8C0CC;font-size:17px}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="deroule band" id="deroule">
+  <div class="wrap">
+    <h2 data-i="sH">Com funciona</h2>
+    <ol class="steps">
+      <li><svg class="erm" viewBox="0 0 40 84" aria-hidden="true"><use href="#erm"/></svg><div><h3 data-i="s1h">M’expliques el teu esdeveniment</h3><p data-i="s1p">La data, el lloc, el nombre de convidats i les fórmules que et venen de gust.</p></div></li>
+      <li><svg class="erm" viewBox="0 0 40 84" aria-hidden="true"><use href="#erm"/></svg><div><h3 data-i="s2h">Et preparo un pressupost personalitzat</h3><p data-i="s2p">Una fórmula a mida, de l’aperitiu a les postres, amb gluten o sense.</p></div></li>
+      <li><svg class="erm" viewBox="0 0 40 84" aria-hidden="true"><use href="#erm"/></svg><div><h3 data-i="s3h">Arribo amb les meves planxes</h3><p data-i="s3p">M’instal·lo a casa teva i faig les delícies dels teus convidats. Tu només has de gaudir-ne.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.contact h2{font-weight:900;font-size:clamp(34px,4.4vw,52px);margin-bottom:18px}
+.contact .side p{color:var(--soft);font-size:18px;max-width:42ch}
+.cards{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid #14121026;border-radius:10px;padding:clamp(18px,2.6vw,28px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center}
+.card svg.ic{grid-row:span 2;width:44px;height:44px;padding:10px;border-radius:50%;background:var(--ink);fill:none;stroke:var(--bg);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card span{font-size:15px;color:var(--soft)}
+.card a{font-weight:900;font-size:clamp(22px,2.6vw,32px);letter-spacing:-.01em;text-decoration:none;overflow-wrap:anywhere}
+.card a:hover{text-decoration:underline;text-underline-offset:6px}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <div class="side">
+      <h2 data-i="cH">Fórmules personalitzades: demana el teu pressupost.</h2>
+      <p data-i="cP">Truca’m o escriu-me per explicar-me el teu esdeveniment: et respondré amb una proposta adaptada als teus convidats i als teus gustos.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        <span data-i="lTel">Telèfon</span>
+        <a href="tel:+376661075">+376 661 075</a>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        <span data-i="lMail">Correu electrònic</span>
+        <a href="mailto:lamalvina.andorra@gmail.com">lamalvina.andorra@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--night);color:var(--bg);padding-block:40px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+.foot .brand{display:flex;gap:14px;align-items:center}
+.foot .erm{height:48px;fill:var(--bg)}
+.foot strong{display:block;font-size:22px}
+.foot em{color:#F6D8C0CC}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.foot nav a{text-decoration:none;padding:10px 0}
+.foot nav a:hover{text-decoration:underline}
+.foot small{flex-basis:100%;color:#F6D8C099;font-size:14px;border-top:1px solid #F6D8C022;padding-top:18px}
+</style>
+<footer class="foot band">
+  <div class="wrap">
+    <div class="brand"><svg class="erm" viewBox="0 0 40 84" aria-hidden="true"><use href="#erm"/></svg><div><strong>La Malvina</strong><em data-i="sub">Xef de creps bretones a domicili</em></div></div>
+    <nav data-i-aria="footNav" aria-label="Peu de pàgina"><a href="#formules" data-i="nav1">Les fórmules</a><a href="#deroule" data-i="nav2">Com funciona</a><a href="#contact" data-i="cta">Demana pressupost</a></nav>
+    <small>© <span id="yr">2026</span> La Malvina · <span data-i="foot">Galettes i creps bretones a domicili</span></small>
+  </div>
+</footer>
+
+<script>
+{
+  const N = ' ';
+  const T = {
+    es: {
+      desc: 'La Malvina, chef de crepes bretonas a domicilio: galettes de trigo sarraceno y crepes preparadas en tu casa para el aperitivo, la comida y el postre. Pide presupuesto.',
+      nav1: 'Las fórmulas', nav2: 'Cómo funciona', cta: 'Pide presupuesto', cta2: 'Descubre las fórmulas',
+      sub: 'Chef de crepes bretonas a domicilio', lead: '¡Bretaña viene a tu casa!',
+      intro: '¿Te apetece un momento goloso, auténtico y sin complicaciones? Me desplazo directamente a tu casa con mis planchas profesionales de crepes para deleitar a tus invitados.',
+      altSky: 'Dibujo a tinta de las murallas y la catedral de Saint-Malo',
+      fH: 'Fórmulas a la carta, a tu gusto:', fP: 'Del aperitivo al postre: elige un momento o compón la comida completa.',
+      k1: 'Para empezar', h1: 'El aperitivo', d1: 'Rollitos de galette con kir bretón.',
+      alt1: 'Rollitos de galette de trigo sarraceno con palillos de bambú, en un plato de gres',
+      k2: 'El plato', h2: 'La comida', d2: 'Galette de trigo sarraceno con rellenos deliciosos a tu gusto.',
+      alt2: 'Galette completa de trigo sarraceno con jamón, queso y huevo frito, en un plato azul',
+      k3: 'Para terminar', h3: 'El postre', d3: 'Crepe dulce con relleno tradicional: mantequilla y azúcar, chocolate, nata montada, flambeada…',
+      gf: 'Si lo pides, también puedo hacer crepes sin gluten.', stamp: 'Sin gluten bajo petición',
+      alt3: 'Crepe de trigo doblada en triángulo, espolvoreada de azúcar, en un plato azul',
+      sH: 'Cómo funciona',
+      s1h: 'Me cuentas tu evento', s1p: 'La fecha, el lugar, el número de invitados y las fórmulas que te apetecen.',
+      s2h: 'Te preparo un presupuesto personalizado', s2p: 'Una fórmula a medida, del aperitivo al postre, con o sin gluten.',
+      s3h: 'Llego con mis planchas', s3p: 'Me instalo en tu casa y deleito a tus invitados. Tú solo tienes que disfrutar.',
+      cH: 'Fórmulas personalizadas: pide tu presupuesto.',
+      cP: 'Llámame o escríbeme para contarme tu evento: te responderé con una propuesta adaptada a tus invitados y a tus gustos.',
+      lTel: 'Teléfono', lMail: 'Correo electrónico',
+      footNav: 'Pie de página', foot: 'Galettes y crepes bretonas a domicilio'
+    },
+    fr: {
+      desc: 'La Malvina, chef galetier à domicile : galettes de sarrasin et crêpes bretonnes préparées chez vous pour l’apéritif, le repas et le dessert. Demandez votre devis.',
+      nav1: 'Les formules', nav2: 'Comment ça se passe', cta: 'Demander un devis', cta2: 'Découvrir les formules',
+      sub: 'Chef galetier à domicile', lead: 'La Bretagne s’invite chez vous' + N + '!',
+      intro: 'Envie d’un moment gourmand, authentique et sans contraintes' + N + '? Je me déplace directement chez vous avec mes galetières professionnelles pour régaler vos convives.',
+      altSky: 'Dessin à l’encre des remparts et de la cathédrale de Saint-Malo',
+      fH: 'Des formules à la carte, selon vos envies' + N + ':', fP: 'De l’apéritif au dessert, choisissez un moment ou composez le repas complet.',
+      k1: 'Pour commencer', h1: 'L’apéritif', d1: 'Roulé de galette avec kir breton.',
+      alt1: 'Roulés de galette de sarrasin piqués de bâtonnets en bambou, sur une assiette en grès',
+      k2: 'Le plat', h2: 'Le repas', d2: 'Galette de sarrasin avec garnitures gourmandes selon vos envies.',
+      alt2: 'Galette de sarrasin complète, jambon, fromage et œuf miroir, sur une assiette bleue',
+      k3: 'Pour finir', h3: 'Le dessert', d3: 'Crêpe sucrée avec garniture traditionnelle' + N + ': beurre sucré, chocolat, chantilly, flambée…',
+      gf: 'Sur demande, possibilité de faire des crêpes sans gluten.', stamp: 'Sans gluten sur demande',
+      alt3: 'Crêpe de froment pliée en triangle, saupoudrée de sucre, sur une assiette bleue',
+      sH: 'Comment ça se passe',
+      s1h: 'Vous me parlez de votre événement', s1p: 'La date, le lieu, le nombre de convives et les formules qui vous font envie.',
+      s2h: 'Je vous prépare un devis personnalisé', s2p: 'Une formule sur mesure, de l’apéritif au dessert, avec ou sans gluten.',
+      s3h: 'J’arrive avec mes galetières', s3p: 'Je m’installe chez vous et je régale vos convives. Vous n’avez plus qu’à profiter.',
+      cH: 'Des formules personnalisées, demandez votre devis.',
+      cP: 'Appelez-moi ou écrivez-moi pour me parler de votre événement' + N + ': je vous réponds avec une proposition adaptée à vos convives et à vos envies.',
+      lTel: 'Téléphone', lMail: 'E-mail',
+      footNav: 'Pied de page', foot: 'Galettes et crêpes bretonnes à domicile'
+    },
+    en: {
+      desc: 'La Malvina, private Breton crêpe chef: buckwheat galettes and crêpes made at your home for the aperitif, the meal and dessert. Ask for a quote.',
+      nav1: 'Menus', nav2: 'How it works', cta: 'Get a quote', cta2: 'See the menus',
+      sub: 'Private Breton crêpe chef', lead: 'Brittany comes to you!',
+      intro: 'Fancy a delicious, authentic and hassle-free get-together? I come straight to your home with my professional crêpe griddles to treat your guests.',
+      altSky: 'Ink drawing of the ramparts and cathedral of Saint-Malo',
+      fH: 'À la carte menus, just the way you like them:', fP: 'From aperitif to dessert: pick one course or build the full meal.',
+      k1: 'To start', h1: 'Aperitif', d1: 'Galette pinwheels with Breton kir.',
+      alt1: 'Buckwheat galette pinwheels on bamboo picks, on a stoneware plate',
+      k2: 'Main course', h2: 'The meal', d2: 'Buckwheat galette with generous fillings of your choice.',
+      alt2: 'Buckwheat galette with ham, cheese and a fried egg, on a blue plate',
+      k3: 'To finish', h3: 'Dessert', d3: 'Sweet crêpe with traditional toppings: butter and sugar, chocolate, whipped cream, flambéed…',
+      gf: 'Gluten-free crêpes available on request.', stamp: 'Gluten-free on request',
+      alt3: 'Wheat crêpe folded into a triangle, dusted with sugar, on a blue plate',
+      sH: 'How it works',
+      s1h: 'Tell me about your event', s1p: 'The date, the place, the number of guests and the menus you fancy.',
+      s2h: 'I put together a tailored quote', s2p: 'A made-to-measure menu, from aperitif to dessert, with or without gluten.',
+      s3h: 'I arrive with my griddles', s3p: 'I set up at your place and treat your guests. All you have to do is enjoy.',
+      cH: 'Tailored menus: ask for your quote.',
+      cP: 'Call or email me to tell me about your event: I’ll reply with a proposal tailored to your guests and your tastes.',
+      lTel: 'Phone', lMail: 'Email',
+      footNav: 'Footer', foot: 'Breton galettes and crêpes at home'
+    }
+  };
+
+  const txt = [...document.querySelectorAll('[data-i]')];
+  const alts = [...document.querySelectorAll('[data-i-alt]')];
+  const arias = [...document.querySelectorAll('[data-i-aria]')];
+  const meta = document.getElementById('metaDesc');
+  T.ca = { desc: meta.content };
+  txt.forEach(el => { T.ca[el.dataset.i] = el.textContent; });
+  alts.forEach(el => { T.ca[el.dataset.iAlt] = el.alt; });
+  arias.forEach(el => { T.ca[el.dataset.iAria] = el.getAttribute('aria-label'); });
+
+  const btns = [...document.querySelectorAll('.langs button')];
+  const setLang = lang => {
+    const d = T[lang] || T.ca;
+    txt.forEach(el => { const s = d[el.dataset.i]; if (s) el.textContent = s; });
+    alts.forEach(el => { const s = d[el.dataset.iAlt]; if (s) el.alt = s; });
+    arias.forEach(el => { const s = d[el.dataset.iAria]; if (s) el.setAttribute('aria-label', s); });
+    meta.content = d.desc;
+    document.documentElement.lang = lang;
+    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    try { localStorage.setItem('malvina-lang', lang); } catch (e) {}
+  };
+  btns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+  let start = 'ca';
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    const saved = localStorage.getItem('malvina-lang');
+    if (T[q]) start = q; else if (T[saved]) start = saved;
+  } catch (e) {}
+  if (start !== 'ca') setLang(start);
+  document.getElementById('yr').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
